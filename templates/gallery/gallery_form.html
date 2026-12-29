@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block title %}{% if is_edit %}Edit Dokumentasi Galeri{% else %}Tambah Dokumentasi Galeri{% endif %} — {{ SITE_NAME }}{% endblock %}
+
+{% block content %}
+<section class="page-banner">
+    <div class="container">
+        <h1>{% if is_edit %}Edit Dokumentasi: {{ item.judul }}{% else %}Tambah Dokumentasi Galeri{% endif %}</h1>
+        <p>Unggah foto dokumentasi kegiatan kampus atau biarkan kolom foto kosong untuk menggunakan placeholder.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="card form-card">
+            <form method="post" enctype="multipart/form-data" novalidate>
+                {% csrf_token %}
+
+                {% for field in form %}
+                    <div class="form-group">
+                        <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                        {{ field }}
+                        {% if field.errors %}
+                            <ul class="form-error">{% for err in field.errors %}<li>{{ err }}</li>{% endfor %}</ul>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+
+                {% if is_edit and item.foto %}
+                    <div class="form-group" style="background: var(--bg-subtle); padding: 0.9rem; border-radius: var(--radius-sm);">
+                        <label style="display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.88rem; font-weight: 600; cursor: pointer;">
+                            <input type="checkbox" name="hapus_foto_lama" value="1">
+                            <span>Hapus file foto saat ini dan kembalikan ke tampilan placeholder</span>
+                        </label>
+                    </div>
+                {% endif %}
+
+                <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+                    <button type="submit" class="btn btn-primary">
+                        {% if is_edit %}Simpan Perubahan{% else %}Simpan ke Galeri{% endif %}
+                    </button>
+                    <a href="{% url 'gallery:list' %}" class="btn btn-outline">Batal</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}

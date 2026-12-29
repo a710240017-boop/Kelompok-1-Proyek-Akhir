@@ -1,0 +1,277 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ SITE_NAME }} — {{ SITE_TAGLINE }}{% endblock %}
+
+{% block content %}
+<!-- 1. Hero Section -->
+<section class="hero-section">
+    <div class="container hero-grid">
+        <div>
+            <span class="hero-eyebrow">Platform Informasi &amp; Pengelolaan Event Kampus</span>
+            <h1 class="hero-title">{{ SITE_TAGLINE }}</h1>
+            <p class="hero-subtitle">
+                <strong>EventKita.id</strong> menghubungkan mahasiswa, himpunan, dan penyelenggara kegiatan kampus
+                dalam satu portal terintegrasi untuk menemukan serta mendaftar seminar, workshop, dan kompetisi.
+            </p>
+            <div class="hero-actions">
+                <a href="{% url 'events:list' %}" class="btn btn-lg btn-white">Jelajahi Event Kampus</a>
+                {% if not user.is_authenticated %}
+                    <a href="{% url 'accounts:register' %}" class="btn btn-lg btn-outline" style="background: transparent; color: #FFFFFF; border-color: rgba(255,255,255,0.6);">
+                        Daftar Akun Sekarang
+                    </a>
+                {% else %}
+                    <a href="{% url 'dashboard:index' %}" class="btn btn-lg btn-outline" style="background: transparent; color: #FFFFFF; border-color: rgba(255,255,255,0.6);">
+                        Buka Dashboard Saya
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="hero-visual-placeholder" aria-label="Placeholder Visual Utama Beranda">
+            <span class="placeholder-tag">Placeholder Banner Utama</span>
+            <h3 style="margin: 0 0 0.5rem; font-size: 1.15rem;">Area Ilustrasi / Foto Kegiatan Kampus</h3>
+            <p style="margin: 0; font-size: 0.88rem; color: rgba(255,255,255,0.86);">
+                Disiapkan untuk aset visual resmi pada folder <code>static/images/</code> sesuai standar desain EventKita.id.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- 2. Statistik Dinamis -->
+<section class="section" style="padding-top: 2.5rem; padding-bottom: 1.5rem;">
+    <div class="container">
+        <div class="grid-4">
+            <div class="stat-card">
+                <div class="stat-value">{{ stats.total_event }}</div>
+                <div class="stat-label">Event Aktif Terverifikasi</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">{{ stats.total_kategori }}</div>
+                <div class="stat-label">Kategori Kegiatan Kampus</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">{{ stats.total_peserta_terdaftar }}</div>
+                <div class="stat-label">Total Pendaftaran Peserta</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">{{ stats.total_galeri }}</div>
+                <div class="stat-label">Dokumentasi Galeri</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 3. Deskripsi EventKita.id & Kategori Kegiatan -->
+<section class="section">
+    <div class="container">
+        <div class="section-header-center">
+            <span class="section-tag">Tentang EventKita.id</span>
+            <h2 class="section-title">Pusat Kegiatan Akademik &amp; Kemahasiswaan</h2>
+            <p class="section-desc">
+                EventKita.id dirancang untuk memudahkan sivitas akademika mempublikasikan informasi kegiatan resmi,
+                mengelola kuota pendaftaran peserta secara akurat, dan membangun portofolio pengalaman selama kuliah.
+            </p>
+        </div>
+
+        <div class="grid-3">
+            {% for kat in kategori_list %}
+                <a href="{% url 'events:list' %}?kategori={{ kat.slug }}" class="card card-hover" style="display: block; color: inherit;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+                        <span class="badge badge-primary">{{ kat.nama }}</span>
+                        <span class="badge badge-accent">{{ kat.jumlah_event }} Event</span>
+                    </div>
+                    <h3 style="margin: 0 0 0.5rem; font-size: 1.2rem;">{{ kat.nama }}</h3>
+                    <p style="margin: 0 0 1rem; color: var(--text-secondary); font-size: 0.9rem;">
+                        {{ kat.deskripsi|default:"Temukan berbagai kegiatan kampus pada kategori ini." }}
+                    </p>
+                    <span style="font-size: 0.86rem; font-weight: 700; color: var(--primary);">
+                        Lihat Event {{ kat.nama }} &rarr;
+                    </span>
+                </a>
+            {% empty %}
+                <div class="empty-state" style="grid-column: 1 / -1;">
+                    <h3>Kategori Belum Tersedia</h3>
+                    <p>Jalankan perintah <code>python manage.py seed_data</code> untuk mengisi kategori awal.</p>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- 4. Maksimal Tiga Event Unggulan dari Database -->
+<section class="section section-alt">
+    <div class="container">
+        <div class="section-header">
+            <div>
+                <span class="section-tag">Pilihan Utama</span>
+                <h2 class="section-title">Event Unggulan Kampus</h2>
+                <p class="section-desc">Kegiatan terpilih yang terbuka untuk diikuti mahasiswa.</p>
+            </div>
+            <a href="{% url 'events:list' %}" class="btn btn-outline">Lihat Semua Event</a>
+        </div>
+
+        {% if featured_events %}
+            <div class="grid-3">
+                {% for event in featured_events %}
+                    <article class="card card-hover event-card">
+                        {% if event.poster %}
+                            <img src="{{ event.poster.url }}" alt="Poster {{ event.judul }}" class="card-media-img">
+                        {% else %}
+                            <div class="media-placeholder">
+                                <span class="media-placeholder-label">Placeholder Poster</span>
+                                <span class="media-placeholder-sub">{{ event.kategori.nama }}</span>
+                            </div>
+                        {% endif %}
+
+                        <div class="event-card-body">
+                            <div class="event-card-badges">
+                                <span class="badge badge-primary">{{ event.kategori.nama }}</span>
+                                <span class="badge badge-{{ event.badge_status_pendaftaran }}">
+                                    {{ event.label_status_pendaftaran }}
+                                </span>
+                                {% if event.is_demo %}
+                                    <span class="badge badge-demo">Data Contoh</span>
+                                {% endif %}
+                            </div>
+
+                            <h3 class="event-card-title">
+                                <a href="{% url 'events:detail' event.slug %}">{{ event.judul }}</a>
+                            </h3>
+                            <p class="event-card-excerpt">{{ event.deskripsi_singkat|truncatechars:120 }}</p>
+
+                            <ul class="event-meta-list">
+                                <li><strong>Tanggal:</strong> {{ event.tanggal_event|date:"d F Y" }}</li>
+                                <li><strong>Waktu:</strong> {{ event.waktu_mulai|time:"H:i" }} – {{ event.waktu_selesai|time:"H:i" }} WIB</li>
+                                <li><strong>Lokasi:</strong> {{ event.lokasi|truncatechars:45 }}</li>
+                                <li><strong>Sisa Kuota:</strong> {{ event.sisa_kuota }} dari {{ event.kapasitas }} kursi</li>
+                            </ul>
+
+                            <a href="{% url 'events:detail' event.slug %}" class="btn btn-primary btn-block">
+                                Lihat Detail Event
+                            </a>
+                        </div>
+                    </article>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="empty-state">
+                <h3>Belum Ada Event Unggulan</h3>
+                <p>Event yang telah disetujui oleh Admin akan otomatis tampil pada bagian ini.</p>
+            </div>
+        {% endif %}
+    </div>
+</section>
+
+<!-- 5. Keunggulan Website -->
+<section class="section">
+    <div class="container">
+        <div class="section-header-center">
+            <span class="section-tag">Mengapa EventKita.id</span>
+            <h2 class="section-title">Keunggulan Platform Pengelolaan Event</h2>
+            <p class="section-desc">Dirancang mengikuti kebutuhan publikasi organisasi mahasiswa dan tata kelola akademik kampus.</p>
+        </div>
+
+        <div class="grid-2">
+            {% for item in keunggulan_list %}
+                <div class="card">
+                    <span class="badge badge-primary" style="margin-bottom: 0.75rem;">Keunggulan {{ item.kode }}</span>
+                    <h3 style="margin: 0 0 0.45rem; font-size: 1.12rem;">{{ item.judul }}</h3>
+                    <p style="margin: 0; color: var(--text-secondary); font-size: 0.92rem;">{{ item.deskripsi }}</p>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- 6. Cara Mengikuti Event -->
+<section class="section section-alt">
+    <div class="container">
+        <div class="section-header-center">
+            <span class="section-tag">Alur Pendaftaran</span>
+            <h2 class="section-title">Cara Mengikuti Event di EventKita.id</h2>
+            <p class="section-desc">Empat langkah praktis untuk mendaftar kegiatan kampus secara resmi.</p>
+        </div>
+
+        <div class="grid-4">
+            {% for step in langkah_mengikuti %}
+                <div class="card">
+                    <div class="step-number">{{ step.langkah }}</div>
+                    <h3 style="margin: 0 0 0.45rem; font-size: 1.05rem;">{{ step.judul }}</h3>
+                    <p style="margin: 0; color: var(--text-secondary); font-size: 0.88rem;">{{ step.deskripsi }}</p>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- 7. Cuplikan Galeri -->
+<section class="section">
+    <div class="container">
+        <div class="section-header">
+            <div>
+                <span class="section-tag">Arsip Dokumentasi</span>
+                <h2 class="section-title">Cuplikan Galeri Kegiatan</h2>
+                <p class="section-desc">Rekam jejak pelaksanaan seminar, pelatihan, dan perlombaan mahasiswa.</p>
+            </div>
+            <a href="{% url 'gallery:list' %}" class="btn btn-outline">Buka Galeri Lengkap</a>
+        </div>
+
+        <div class="grid-3">
+            {% for item in galeri_cuplikan %}
+                <article class="card card-hover event-card">
+                    {% if item.foto %}
+                        <img src="{{ item.foto.url }}" alt="{{ item.judul }}" class="card-media-img">
+                    {% else %}
+                        <div class="media-placeholder">
+                            <span class="media-placeholder-label">Placeholder Foto Galeri</span>
+                            <span class="media-placeholder-sub">Belum ada file foto diunggah</span>
+                        </div>
+                    {% endif %}
+                    <div class="event-card-body">
+                        {% if item.is_demo %}
+                            <div class="event-card-badges">
+                                <span class="badge badge-demo">Dokumentasi Contoh</span>
+                            </div>
+                        {% endif %}
+                        <h3 class="event-card-title">{{ item.judul }}</h3>
+                        <p class="event-card-excerpt">{{ item.keterangan|truncatechars:110 }}</p>
+                        {% if item.event %}
+                            <span style="font-size: 0.82rem; color: var(--primary); font-weight: 600;">
+                                Terkait: {{ item.event.judul }}
+                            </span>
+                        {% endif %}
+                    </div>
+                </article>
+            {% empty %}
+                <div class="card">
+                    <div class="media-placeholder">
+                        <span class="media-placeholder-label">Placeholder Galeri</span>
+                        <span class="media-placeholder-sub">Dokumentasi foto akan tampil di sini</span>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- 8. Call to Action -->
+<section class="section" style="padding-top: 1rem;">
+    <div class="container">
+        <div class="cta-box">
+            <h2>Siap Memperluas Pengalaman Akademikmu?</h2>
+            <p>
+                Bergabunglah bersama komunitas pembelajar kampus di EventKita.id. Daftar sebagai peserta kegiatan
+                atau publikasikan acara organisasi kemahasiswaan Anda hari ini.
+            </p>
+            <div style="display: flex; justify-content: center; gap: 0.85rem; flex-wrap: wrap;">
+                <a href="{% url 'events:list' %}" class="btn btn-lg btn-white">Cari Event Sekarang</a>
+                {% if not user.is_authenticated %}
+                    <a href="{% url 'accounts:register' %}" class="btn btn-lg btn-outline" style="background: transparent; color: #FFFFFF; border-color: rgba(255,255,255,0.65);">
+                        Buat Akun Gratis
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

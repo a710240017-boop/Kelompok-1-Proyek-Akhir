@@ -1,0 +1,64 @@
+<header class="site-header">
+    <div class="container navbar">
+        <a href="{% url 'core:home' %}" class="brand-link">
+            <span class="logo-placeholder" aria-label="Placeholder Logo EventKita.id">LOGO</span>
+            <span class="brand-text">
+                <span class="brand-name">EventKita<span>.id</span></span>
+                <span class="brand-tagline-mini">{{ SITE_TAGLINE }}</span>
+            </span>
+        </a>
+
+        <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navMenu">
+            Menu
+        </button>
+
+        <nav class="nav-menu" id="navMenu" aria-label="Navigasi Utama">
+            <ul class="nav-links">
+                <li>
+                    <a href="{% url 'core:home' %}" class="{% if request.resolver_match.url_name == 'home' %}active{% endif %}">Beranda</a>
+                </li>
+                <li>
+                    <a href="{% url 'core:about' %}" class="{% if request.resolver_match.url_name == 'about' %}active{% endif %}">Tentang Kami</a>
+                </li>
+                <li>
+                    <a href="{% url 'events:list' %}" class="{% if request.resolver_match.namespace == 'events' and request.resolver_match.url_name != 'manage_list' %}active{% endif %}">Daftar Event</a>
+                </li>
+                {% if user.is_authenticated and current_user_role != 'participant' %}
+                <li>
+                    <a href="{% url 'events:manage_list' %}" class="{% if request.resolver_match.url_name == 'manage_list' %}active{% endif %}">Kelola Event</a>
+                </li>
+                {% endif %}
+                <li>
+                    <a href="{% url 'gallery:list' %}" class="{% if request.resolver_match.namespace == 'gallery' %}active{% endif %}">Galeri</a>
+                </li>
+                <li>
+                    <a href="{% url 'contact:index' %}" class="{% if request.resolver_match.namespace == 'contact' %}active{% endif %}">Kontak</a>
+                </li>
+            </ul>
+
+            <div class="nav-actions">
+                {% if user.is_authenticated %}
+                    <a href="{% url 'core:notifikasi_list' %}" class="notif-pill" title="Notifikasi Anda">
+                        <span>Notifikasi</span>
+                        {% if unread_notifications_count > 0 %}
+                            <span class="notif-count">{{ unread_notifications_count }}</span>
+                        {% endif %}
+                    </a>
+                    <a href="{% url 'dashboard:index' %}" class="btn btn-sm btn-primary">
+                        Dashboard
+                    </a>
+                    <a href="{% url 'accounts:profile' %}" class="btn btn-sm btn-outline">
+                        Profil
+                    </a>
+                    <form method="post" action="{% url 'accounts:logout' %}" style="margin:0;">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-sm btn-danger-outline" style="width:100%;">Keluar</button>
+                    </form>
+                {% else %}
+                    <a href="{% url 'accounts:login' %}" class="btn btn-sm btn-outline">Masuk</a>
+                    <a href="{% url 'accounts:register' %}" class="btn btn-sm btn-primary">Daftar Akun</a>
+                {% endif %}
+            </div>
+        </nav>
+    </div>
+</header>

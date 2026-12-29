@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+
+{% block title %}Galeri Dokumentasi — {{ SITE_NAME }}{% endblock %}
+
+{% block content %}
+<section class="page-banner">
+    <div class="container">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+            <div>
+                <h1>Galeri Dokumentasi Kegiatan</h1>
+                <p>Arsip dokumentasi pelaksanaan seminar, workshop, dan kompetisi di lingkungan kampus.</p>
+            </div>
+            {% if can_upload %}
+                <a href="{% url 'gallery:create' %}" class="btn btn-white">+ Tambah Dokumentasi</a>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="filter-bar">
+            <form method="get" style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+                <input type="text" name="q" value="{{ search_query }}" class="form-control" style="flex: 1; min-width: 240px;" placeholder="Cari judul dokumentasi, keterangan, atau nama event...">
+                <button type="submit" class="btn btn-primary">Cari Galeri</button>
+                {% if search_query %}
+                    <a href="{% url 'gallery:list' %}" class="btn btn-outline">Reset</a>
+                {% endif %}
+            </form>
+        </div>
+
+        {% if page_obj.object_list %}
+            <div class="grid-3">
+                {% for item in page_obj %}
+                    <article class="card card-hover event-card">
+                        {% if item.foto %}
+                            <img src="{{ item.foto.url }}" alt="{{ item.judul }}" class="card-media-img">
+                        {% else %}
+                            <div class="media-placeholder">
+                                <span class="media-placeholder-label">Placeholder Foto Galeri</span>
+                                <span class="media-placeholder-sub">Foto belum diunggah ke folder media</span>
+                            </div>
+                        {% endif %}
+
+                        <div class="event-card-body">
+                            <div class="event-card-badges">
+                                <span class="badge badge-accent">{{ item.created_at|date:"d M Y" }}</span>
+                                {% if item.is_demo %}
+                                    <span class="badge badge-demo">Data Contoh</span>
+                                {% endif %}
+                            </div>
+
+                            <h2 class="event-card-title">{{ item.judul }}</h2>
+                            <p class="event-card-excerpt">{{ item.keterangan }}</p>
+
+                            <ul class="event-meta-list">
+                                {% if item.event %}
+                                    <li>
+                                        <strong>Event:</strong>
+                                        <a href="{% url 'events:detail' item.event.slug %}">{{ item.event.judul|truncatechars:36 }}</a>
+                                    </li>
+                                {% endif %}
+                                <li><strong>Pengunggah:</strong> {{ item.diunggah_oleh.get_full_name|default:item.diunggah_oleh.username }}</li>
+                            </ul>
+
+                            {% if user.is_authenticated %}
+                                {% if current_user_role == 'admin' or item.diunggah_oleh_id == user.id %}
+                                    <div class="action-group" style="margin-top: 0.5rem;">
+                                        <a href="{% url 'gallery:update' item.pk %}" class="btn btn-sm btn-outline">Edit</a>
+                                        <a href="{% url 'gallery:delete' item.pk %}" class="btn btn-sm btn-danger-outline">Hapus</a>
+                                    </div>
+                                {% endif %}
+                            {% endif %}
+                        </div>
+                    </article>
+                {% endfor %}
+            </div>
+
+            {% include 'partials/pagination.html' %}
+        {% else %}
+            <div class="empty-state">
+                <div class="media-placeholder" style="max-width: 360px; margin: 0 auto 1.25rem;">
+                    <span class="media-placeholder-label">Placeholder Galeri Kosong</span>
+                    <span class="media-placeholder-sub">Belum ada dokumentasi tersedia</span>
+                </div>
+                <h3>Belum Ada Dokumentasi</h3>
+                <p>Penyelenggara kegiatan dapat menambahkan dokumentasi foto melalui tombol Tambah Dokumentasi.</p>
+            </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block title %}Edit Kategori — {{ SITE_NAME }}{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="container" style="max-width: 580px;">
+        <div class="card">
+            <h1 style="margin: 0 0 1rem; font-size: 1.35rem;">Edit Kategori: {{ kategori.nama }}</h1>
+            <form method="post" novalidate>
+                {% csrf_token %}
+                {% for field in form %}
+                    <div class="form-group">
+                        <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                        {{ field }}
+                        {% if field.errors %}
+                            <ul class="form-error">{% for err in field.errors %}<li>{{ err }}</li>{% endfor %}</ul>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+                <div style="display: flex; gap: 0.75rem;">
+                    <button type="submit" class="btn btn-primary">Simpan Perubahan</button>
+                    <a href="{% url 'dashboard:admin_categories' %}" class="btn btn-outline">Batal</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}

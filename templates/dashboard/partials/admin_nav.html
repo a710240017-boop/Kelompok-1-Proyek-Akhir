@@ -1,0 +1,28 @@
+<nav class="dashboard-subnav" aria-label="Menu Pengelolaan Admin">
+    <a href="{% url 'dashboard:admin' %}" class="{% if request.resolver_match.url_name == 'admin' %}active{% endif %}">
+        Ringkasan &amp; Persetujuan
+        {% if admin_pending_events_count > 0 %}({{ admin_pending_events_count }}){% endif %}
+    </a>
+    <a href="{% url 'events:manage_list' %}" class="{% if request.resolver_match.url_name == 'manage_list' %}active{% endif %}">
+        Kelola Event
+    </a>
+    <a href="{% url 'dashboard:admin_categories' %}" class="{% if 'category' in request.resolver_match.url_name or 'categories' in request.resolver_match.url_name %}active{% endif %}">
+        Kategori
+    </a>
+    <a href="{% url 'dashboard:admin_users' %}" class="{% if request.resolver_match.url_name == 'admin_users' %}active{% endif %}">
+        Pengguna
+    </a>
+    <a href="{% url 'dashboard:admin_registrations' %}" class="{% if request.resolver_match.url_name == 'admin_registrations' %}active{% endif %}">
+        Pendaftaran Peserta
+    </a>
+    <a href="{% url 'gallery:list' %}">
+        Galeri
+    </a>
+    <a href="{% url 'dashboard:admin_messages' %}" class="{% if request.resolver_match.url_name == 'admin_messages' %}active{% endif %}">
+        Pesan Kontak
+        {% if admin_unread_messages_count > 0 %}({{ admin_unread_messages_count }}){% endif %}
+    </a>
+    <a href="/admin/" target="_blank" rel="noopener">
+        Django Admin &nearr;
+    </a>
+</nav>

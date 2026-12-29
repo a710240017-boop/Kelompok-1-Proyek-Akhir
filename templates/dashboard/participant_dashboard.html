@@ -1,0 +1,140 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard Peserta — {{ SITE_NAME }}{% endblock %}
+
+{% block content %}
+<section class="page-banner">
+    <div class="container">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+            <div>
+                <span class="badge badge-white" style="background: #FFFFFF; color: var(--primary-dark); margin-bottom: 0.5rem;">Portal Peserta Kegiatan</span>
+                <h1>Halo, {{ user.get_full_name|default:user.username }}!</h1>
+                <p>Pantau riwayat tiket pendaftaran event kampus, notifikasi, dan kelola profil pribadi Anda.</p>
+            </div>
+            <div style="display: flex; gap: 0.65rem; flex-wrap: wrap;">
+                <a href="{% url 'events:list' %}" class="btn btn-white">Cari Event Baru</a>
+                <a href="{% url 'accounts:profile' %}" class="btn btn-outline" style="background: transparent; color: #FFFFFF; border-color: rgba(255,255,255,0.6);">Ubah Profil</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <!-- Statistik Pribadi Peserta -->
+        <div class="grid-4" style="margin-bottom: 2rem;">
+            <div class="stat-card">
+                <div class="stat-value">{{ metrics.total_terdaftar }}</div>
+                <div class="stat-label">Total Event Diikuti</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">{{ metrics.event_mendatang }}</div>
+                <div class="stat-label">Jadwal Event Mendatang</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">{{ metrics.riwayat_hadir }}</div>
+                <div class="stat-label">Kehadiran Tercatat</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">{{ metrics.notifikasi_baru }}</div>
+                <div class="stat-label">Notifikasi Belum Dibaca</div>
+            </div>
+        </div>
+
+        <!-- Riwayat Pendaftaran Event -->
+        <div class="card" style="padding: 0; overflow: hidden; margin-bottom: 2rem;">
+            <div style="padding: 1.25rem 1.4rem; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center;">
+                <h2 style="margin: 0; font-size: 1.18rem;">Riwayat Pendaftaran Event Saya</h2>
+                <a href="{% url 'events:list' %}" class="btn btn-sm btn-primary">+ Ikuti Event Lainnya</a>
+            </div>
+
+            <div class="table-responsive">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Kode Tiket</th>
+                            <th>Judul Event</th>
+                            <th>Kategori</th>
+                            <th>Tanggal &amp; Waktu</th>
+                            <th>Lokasi</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for reg in riwayat_pendaftaran %}
+                            <tr>
+                                <td><code>{{ reg.kode_tiket }}</code></td>
+                                <td>
+                                    <strong><a href="{% url 'events:detail' reg.event.slug %}">{{ reg.event.judul }}</a></strong>
+                                    <div style="font-size: 0.78rem; color: var(--text-muted);">
+                                        Didaftarkan: {{ reg.tanggal_daftar|date:"d M Y, H:i" }}
+                                    </div>
+                                </td>
+                                <td>{{ reg.event.kategori.nama }}</td>
+                                <td>
+                                    {{ reg.event.tanggal_event|date:"d M Y" }}<br>
+                                    <span style="font-size: 0.78rem; color: var(--text-muted);">{{ reg.event.waktu_mulai|time:"H:i" }} WIB</span>
+                                </td>
+                                <td>{{ reg.event.lokasi|truncatechars:36 }}</td>
+                                <td>
+                                    {% if reg.status == 'hadir' %}
+                                        <span class="badge badge-primary">Hadir</span>
+                                    {% elif reg.status == 'terdaftar' %}
+                                        <span class="badge badge-success">Terdaftar</span>
+                                    {% else %}
+                                        <span class="badge badge-muted">{{ reg.get_status_display }}</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        {% empty %}
+                            <tr>
+                                <td colspan="6" style="text-align: center; padding: 2.25rem; color: var(--text-muted);">
+                                    Anda belum mendaftar pada event mana pun. Jelajahi <a href="{% url 'events:list' %}">Daftar Event</a> untuk mulai mendaftar!
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Ringkasan Profil & Rekomendasi Event -->
+        <div class="grid-2">
+            <div class="card">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                    <h3 style="margin: 0; font-size: 1.08rem;">Profil Pribadi</h3>
+                    <a href="{% url 'accounts:profile' %}" class="btn btn-sm btn-outline">Edit Profil</a>
+                </div>
+                <ul class="info-list">
+                    <li><span>Nama Lengkap</span><strong>{{ user.get_full_name|default:user.username }}</strong></li>
+                    <li><span>Email</span><strong>{{ user.email }}</strong></li>
+                    <li><span>Institusi / Fakultas</span><strong>{{ profile.institusi|default:"Belum diisi" }}</strong></li>
+                    <li><span>Nomor Telepon</span><strong>{{ profile.no_telepon|default:"Belum diisi" }}</strong></li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                    <h3 style="margin: 0; font-size: 1.08rem;">Rekomendasi Event Mendatang</h3>
+                    <a href="{% url 'events:list' %}" class="btn btn-sm btn-outline">Lihat Semua</a>
+                </div>
+                <ul class="info-list">
+                    {% for ev in rekomendasi_events %}
+                        <li>
+                            <div>
+                                <strong><a href="{% url 'events:detail' ev.slug %}">{{ ev.judul|truncatechars:36 }}</a></strong>
+                                <div style="font-size: 0.78rem; color: var(--text-muted);">
+                                    {{ ev.kategori.nama }} &bull; {{ ev.tanggal_event|date:"d M Y" }}
+                                </div>
+                            </div>
+                            <a href="{% url 'events:detail' ev.slug %}" class="btn btn-sm btn-primary">Detail</a>
+                        </li>
+                    {% empty %}
+                        <li style="color: var(--text-muted);">Anda telah melihat seluruh rekomendasi event mendatang.</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

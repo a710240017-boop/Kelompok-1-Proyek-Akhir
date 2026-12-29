@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block title %}Konfirmasi Keluar — {{ SITE_NAME }}{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="container">
+        <div class="card auth-wrapper" style="text-align: center;">
+            <h1 style="margin: 0 0 0.65rem; font-size: 1.45rem;">Keluar dari EventKita.id?</h1>
+            <p style="margin: 0 0 1.5rem; color: var(--text-secondary);">
+                Anda sedang masuk sebagai <strong>{{ user.username }}</strong>. Klik tombol di bawah untuk mengakhiri sesi.
+            </p>
+            <form method="post" action="{% url 'accounts:logout' %}" style="display: flex; justify-content: center; gap: 0.75rem;">
+                {% csrf_token %}
+                <a href="{% url 'dashboard:index' %}" class="btn btn-outline">Batal</a>
+                <button type="submit" class="btn btn-danger">Ya, Keluar</button>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}

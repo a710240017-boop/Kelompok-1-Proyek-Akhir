@@ -1,0 +1,37 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+# Environment variables
+.env
+
+# Database lokal
+db.sqlite3
+db.sqlite3-journal
+
+# Collected static files (generated via collectstatic)
+staticfiles/
+
+# Uploaded media files (keep folder structure via .gitkeep)
+media/*
+!media/.gitkeep
+media/events/*
+!media/events/.gitkeep
+media/gallery/*
+!media/gallery/.gitkeep
+media/profiles/*
+!media/profiles/.gitkeep
+
+# IDE / OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log

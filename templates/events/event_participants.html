@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+
+{% block title %}Peserta {{ event.judul }} — {{ SITE_NAME }}{% endblock %}
+
+{% block content %}
+<section class="page-banner">
+    <div class="container">
+        <h1>Daftar Peserta Terdaftar</h1>
+        <p>{{ event.judul }} &bull; Terisi {{ event.jumlah_terdaftar }} dari {{ event.kapasitas }} kapasitas kursi.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; flex-wrap: wrap; gap: 0.75rem;">
+            <a href="{% url 'events:detail' event.slug %}" class="btn btn-sm btn-outline">&larr; Kembali ke Detail Event</a>
+            <form method="get" style="display: flex; gap: 0.5rem;">
+                <input type="text" name="q" value="{{ search_query }}" class="form-control" placeholder="Cari nama, username, kode tiket...">
+                <button type="submit" class="btn btn-sm btn-primary">Cari</button>
+            </form>
+        </div>
+
+        <div class="card" style="padding: 0; overflow: hidden;">
+            <div class="table-responsive">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Kode Tiket</th>
+                            <th>Nama Peserta</th>
+                            <th>Email &amp; Institusi</th>
+                            <th>Waktu Daftar</th>
+                            <th>Catatan</th>
+                            <th>Status Kehadiran</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for reg in page_obj %}
+                            <tr>
+                                <td><code>{{ reg.kode_tiket }}</code></td>
+                                <td>
+                                    <strong>{{ reg.peserta.get_full_name|default:reg.peserta.username }}</strong>
+                                    <div style="font-size: 0.78rem; color: var(--text-muted);">@{{ reg.peserta.username }}</div>
+                                </td>
+                                <td>
+                                    {{ reg.peserta.email }}
+                                    <div style="font-size: 0.78rem; color: var(--text-muted);">
+                                        {{ reg.peserta.profile.institusi|default:"-" }}
+                                    </div>
+                                </td>
+                                <td>{{ reg.tanggal_daftar|date:"d M Y, H:i" }}</td>
+                                <td>{{ reg.motivasi|default:"-" }}</td>
+                                <td>
+                                    <form method="post" style="display: flex; gap: 0.4rem; align-items: center; margin: 0;">
+                                        {% csrf_token %}
+                                        <input type="hidden" name="pendaftaran_id" value="{{ reg.pk }}">
+                                        <select name="status" class="form-select" style="min-width: 125px; padding: 0.35rem 0.5rem; font-size: 0.82rem;">
+                                            {% for val, label in status_choices %}
+                                                <option value="{{ val }}" {% if reg.status == val %}selected{% endif %}>{{ label }}</option>
+                                            {% endfor %}
+                                        </select>
+                                        <button type="submit" class="btn btn-sm btn-primary">Simpan</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        {% empty %}
+                            <tr>
+                                <td colspan="6" style="text-align: center; padding: 2.25rem; color: var(--text-muted);">
+                                    Belum ada peserta yang terdaftar pada kegiatan ini.
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        {% include 'partials/pagination.html' %}
+    </div>
+</section>
+{% endblock %}

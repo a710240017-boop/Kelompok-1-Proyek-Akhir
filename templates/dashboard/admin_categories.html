@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+
+{% block title %}Kelola Kategori Event — Dashboard Admin {{ SITE_NAME }}{% endblock %}
+
+{% block content %}
+<section class="page-banner">
+    <div class="container">
+        <h1>Pengelolaan Kategori Event</h1>
+        <p>Tambah, ubah, atau hapus klasifikasi kegiatan pada platform EventKita.id.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        {% include 'dashboard/partials/admin_nav.html' %}
+
+        <div class="detail-grid">
+            <div class="card" style="padding: 0; overflow: hidden;">
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Urutan</th>
+                                <th>Nama &amp; Slug</th>
+                                <th>Jumlah Event</th>
+                                <th>Tindakan</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for kat in kategori_list %}
+                                <tr>
+                                    <td>{{ kat.urutan }}</td>
+                                    <td>
+                                        <strong>{{ kat.nama }}</strong>
+                                        <div style="font-size: 0.78rem; color: var(--text-muted);">/{{ kat.slug }}/</div>
+                                        {% if kat.deskripsi %}
+                                            <div style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 0.2rem;">{{ kat.deskripsi|truncatechars:85 }}</div>
+                                        {% endif %}
+                                    </td>
+                                    <td>{{ kat.total_event }} event</td>
+                                    <td>
+                                        <div class="action-group">
+                                            <a href="{% url 'dashboard:admin_category_edit' kat.pk %}" class="btn btn-sm btn-outline">Edit</a>
+                                            <form method="post" action="{% url 'dashboard:admin_category_delete' kat.pk %}" data-confirm="Hapus kategori {{ kat.nama }}?" style="margin: 0;">
+                                                {% csrf_token %}
+                                                <button type="submit" class="btn btn-sm btn-danger-outline">Hapus</button>
+                                            </form>
+                                        </div>
+                                    </td>
+                                </tr>
+                            {% empty %}
+                                <tr>
+                                    <td colspan="4" style="text-align: center; padding: 1.75rem; color: var(--text-muted);">Belum ada kategori terdaftar.</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2 style="margin: 0 0 1rem; font-size: 1.18rem;">Tambah Kategori Baru</h2>
+                <form method="post" novalidate>
+                    {% csrf_token %}
+                    {% for field in form %}
+                        <div class="form-group">
+                            <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                            {{ field }}
+                            {% if field.errors %}
+                                <ul class="form-error">{% for err in field.errors %}<li>{{ err }}</li>{% endfor %}</ul>
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+                    <button type="submit" class="btn btn-primary btn-block">Simpan Kategori</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

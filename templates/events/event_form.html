@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+
+{% block title %}{% if is_edit %}Edit Event{% else %}Buat Event Baru{% endif %} — {{ SITE_NAME }}{% endblock %}
+
+{% block content %}
+<section class="page-banner">
+    <div class="container">
+        <h1>{% if is_edit %}Edit Event: {{ event.judul }}{% else %}Buat Event Kampus Baru{% endif %}</h1>
+        <p>
+            {% if user_role == 'organizer' and not is_edit %}
+                Event baru yang diajukan Organizer akan ditinjau terlebih dahulu oleh Admin sebelum tampil ke publik.
+            {% else %}
+                Lengkapi seluruh informasi pelaksanaan kegiatan secara akurat.
+            {% endif %}
+        </p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="card form-card">
+            <form method="post" enctype="multipart/form-data" novalidate>
+                {% csrf_token %}
+
+                {% if form.non_field_errors %}
+                    <div class="alert alert-danger" style="margin-bottom: 1rem;">
+                        <div>{% for err in form.non_field_errors %}<div>{{ err }}</div>{% endfor %}</div>
+                    </div>
+                {% endif %}
+
+                {% for field in form %}
+                    <div class="form-group">
+                        {% if field.field.widget.input_type == 'checkbox' %}
+                            <label style="display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 600; cursor: pointer;">
+                                {{ field }}
+                                <span>{{ field.label }}</span>
+                            </label>
+                        {% else %}
+                            <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                            {{ field }}
+                        {% endif %}
+
+                        {% if field.help_text %}
+                            <small class="form-help">{{ field.help_text }}</small>
+                        {% endif %}
+                        {% if field.errors %}
+                            <ul class="form-error">
+                                {% for err in field.errors %}<li>{{ err }}</li>{% endfor %}
+                            </ul>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+
+                <div style="display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 1.5rem;">
+                    <button type="submit" class="btn btn-primary btn-lg">
+                        {% if is_edit %}Simpan Perubahan Event{% else %}Simpan &amp; Ajukan Event{% endif %}
+                    </button>
+                    <a href="{% url 'events:manage_list' %}" class="btn btn-outline btn-lg">Batal</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}

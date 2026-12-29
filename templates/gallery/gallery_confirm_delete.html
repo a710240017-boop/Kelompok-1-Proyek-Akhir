@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block title %}Hapus Dokumentasi Galeri — {{ SITE_NAME }}{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="container" style="max-width: 580px;">
+        <div class="card">
+            <span class="badge badge-danger" style="margin-bottom: 0.85rem;">Konfirmasi Penghapusan</span>
+            <h1 style="margin: 0 0 0.65rem; font-size: 1.4rem;">Hapus "{{ item.judul }}"?</h1>
+            <p style="margin: 0 0 1.5rem; color: var(--text-secondary);">
+                Data dokumentasi beserta file foto terkait (bila ada) akan dihapus secara permanen dari Galeri EventKita.id.
+            </p>
+            <form method="post" style="display: flex; gap: 0.75rem;">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-danger">Ya, Hapus Dokumentasi</button>
+                <a href="{% url 'gallery:list' %}" class="btn btn-outline">Batal</a>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}

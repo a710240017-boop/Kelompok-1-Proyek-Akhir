@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block title %}Konfirmasi Hapus Event — {{ SITE_NAME }}{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="container" style="max-width: 620px;">
+        <div class="card">
+            <span class="badge badge-danger" style="margin-bottom: 0.85rem;">Konfirmasi Penghapusan Data</span>
+            <h1 style="margin: 0 0 0.75rem; font-size: 1.45rem;">Hapus Event "{{ event.judul }}"?</h1>
+            <p style="color: var(--text-secondary); margin: 0 0 1rem;">
+                Tindakan ini bersifat permanen dan tidak dapat dibatalkan. Seluruh data pendaftaran peserta pada event ini
+                (saat ini: <strong>{{ event.jumlah_terdaftar }} peserta</strong>) juga akan ikut terhapus.
+            </p>
+
+            <ul class="info-list" style="margin-bottom: 1.5rem; background: var(--bg-subtle); padding: 1rem; border-radius: var(--radius-md);">
+                <li><span>Kategori</span><strong>{{ event.kategori.nama }}</strong></li>
+                <li><span>Tanggal Pelaksanaan</span><strong>{{ event.tanggal_event|date:"d F Y" }}</strong></li>
+                <li><span>Penyelenggara</span><strong>{{ event.nama_penyelenggara }}</strong></li>
+            </ul>
+
+            <form method="post" style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-danger">Ya, Hapus Event Secara Permanen</button>
+                <a href="{% url 'events:detail' event.slug %}" class="btn btn-outline">Batal</a>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}

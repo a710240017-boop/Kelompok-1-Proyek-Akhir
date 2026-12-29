@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+
+{% block title %}Pesan Kontak — Dashboard Admin {{ SITE_NAME }}{% endblock %}
+
+{% block content %}
+<section class="page-banner">
+    <div class="container">
+        <h1>Pengelolaan Pesan Kontak</h1>
+        <p>Daftar pesan, pertanyaan, dan masukan yang dikirimkan pengunjung melalui halaman Kontak.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        {% include 'dashboard/partials/admin_nav.html' %}
+
+        <div style="display: flex; gap: 0.5rem; margin-bottom: 1.25rem;">
+            <a href="{% url 'dashboard:admin_messages' %}" class="btn btn-sm {% if not filter_status %}btn-primary{% else %}btn-outline{% endif %}">Semua Pesan</a>
+            <a href="{% url 'dashboard:admin_messages' %}?status=unread" class="btn btn-sm {% if filter_status == 'unread' %}btn-primary{% else %}btn-outline{% endif %}">Belum Dibaca</a>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 1rem;">
+            {% for msg in page_obj %}
+                <div class="card" style="{% if not msg.sudah_dibaca %}border-left: 4px solid var(--primary);{% endif %}">
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap;">
+                        <div style="flex: 1;">
+                            <div style="display: flex; gap: 0.5rem; align-items: center; margin-bottom: 0.4rem;">
+                                {% if msg.sudah_dibaca %}
+                                    <span class="badge badge-muted">Sudah Dibaca</span>
+                                {% else %}
+                                    <span class="badge badge-primary">Belum Dibaca</span>
+                                {% endif %}
+                                <span style="font-size: 0.82rem; color: var(--text-muted);">{{ msg.created_at|date:"d M Y, H:i" }} WIB</span>
+                            </div>
+                            <h3 style="margin: 0 0 0.25rem; font-size: 1.1rem;">{{ msg.subjek }}</h3>
+                            <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.65rem;">
+                                Dari: <strong>{{ msg.nama }}</strong> ({{ msg.email }})
+                            </div>
+                            <p style="margin: 0; color: var(--text-secondary); white-space: pre-line;">{{ msg.pesan }}</p>
+                        </div>
+
+                        <div class="action-group">
+                            <form method="post" action="{% url 'dashboard:admin_message_read' msg.pk %}" style="margin: 0;">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-sm btn-outline">
+                                    {% if msg.sudah_dibaca %}Tandai Belum Dibaca{% else %}Tandai Dibaca{% endif %}
+                                </button>
+                            </form>
+                            <form method="post" action="{% url 'dashboard:admin_message_delete' msg.pk %}" data-confirm="Hapus pesan dari {{ msg.nama }}?" style="margin: 0;">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-sm btn-danger-outline">Hapus</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            {% empty %}
+                <div class="empty-state">
+                    <h3>Belum Ada Pesan Kontak</h3>
+                    <p>Pesan dari formulir halaman Kontak akan otomatis tampil di sini.</p>
+                </div>
+            {% endfor %}
+        </div>
+
+        {% include 'partials/pagination.html' %}
+    </div>
+</section>
+{% endblock %}

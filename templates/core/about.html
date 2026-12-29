@@ -1,0 +1,131 @@
+{% extends 'base.html' %}
+
+{% block title %}Tentang Kami — {{ SITE_NAME }}{% endblock %}
+
+{% block content %}
+<section class="page-banner">
+    <div class="container">
+        <h1>Tentang EventKita.id</h1>
+        <p>{{ SITE_TAGLINE }} — Mengenal latar belakang, visi, misi, dan tim pengembang platform kegiatan kampus.</p>
+    </div>
+</section>
+
+<!-- 1. Latar Belakang -->
+<section class="section">
+    <div class="container">
+        <div class="grid-2" style="align-items: center;">
+            <div>
+                <span class="section-tag">Latar Belakang</span>
+                <h2 class="section-title" style="margin-bottom: 1rem;">Menjawab Kebutuhan Informasi Event Kampus yang Terintegrasi</h2>
+                <p style="color: var(--text-secondary);">
+                    Di lingkungan perguruan tinggi, puluhan seminar, workshop pengembangan diri, dan kompetisi ilmiah
+                    diselenggarakan setiap semester oleh fakultas, program studi, BEM, maupun unit kegiatan mahasiswa.
+                    Namun, penyebaran informasi sering kali terpecah di berbagai media pesan sehingga banyak mahasiswa
+                    melewatkan kesempatan berharga.
+                </p>
+                <p style="color: var(--text-secondary); margin-bottom: 0;">
+                    <strong>EventKita.id</strong> hadir sebagai platform terpusat berbasis web yang menyatukan proses
+                    publikasi, peninjauan kelayakan informasi oleh Admin, pendaftaran peserta dengan pengelolaan kuota
+                    otomatis, hingga pengarsipan dokumentasi kegiatan kampus.
+                </p>
+            </div>
+            <div>
+                <div class="media-placeholder media-placeholder-lg" aria-label="Placeholder Foto Tentang Kami">
+                    <span class="media-placeholder-label">Placeholder Foto Profil Platform</span>
+                    <span class="media-placeholder-sub">Area khusus foto kegiatan / identitas visual kampus</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 2. Visi dan Misi -->
+<section class="section section-alt">
+    <div class="container">
+        <div class="grid-2">
+            <div class="card">
+                <span class="section-tag">Visi Kami</span>
+                <h2 style="margin: 0 0 0.85rem; font-size: 1.4rem;">Visi EventKita.id</h2>
+                <p style="margin: 0; color: var(--text-secondary); font-size: 0.98rem;">
+                    Menjadi platform ekosistem informasi dan manajemen kegiatan kampus yang terpercaya, inklusif,
+                    dan mendorong kolaborasi serta pengembangan kompetensi mahasiswa secara berkelanjutan.
+                </p>
+            </div>
+
+            <div class="card">
+                <span class="section-tag">Misi Kami</span>
+                <h2 style="margin: 0 0 0.85rem; font-size: 1.4rem;">Misi Pengembangan</h2>
+                <ul style="margin: 0; padding-left: 1.2rem; color: var(--text-secondary); display: flex; flex-direction: column; gap: 0.5rem;">
+                    {% for misi in misi_list %}
+                        <li>{{ misi }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 3. Tujuan -->
+<section class="section">
+    <div class="container">
+        <div class="section-header-center">
+            <span class="section-tag">Tujuan Platform</span>
+            <h2 class="section-title">Nilai Tambah bagi Ekosistem Kampus</h2>
+        </div>
+
+        <div class="grid-3">
+            {% for item in tujuan_list %}
+                <div class="card">
+                    <span class="badge badge-primary" style="margin-bottom: 0.75rem;">Tujuan {{ forloop.counter }}</span>
+                    <h3 style="margin: 0 0 0.5rem; font-size: 1.12rem;">{{ item.judul }}</h3>
+                    <p style="margin: 0; color: var(--text-secondary); font-size: 0.9rem;">{{ item.deskripsi }}</p>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- 4. Profil Tim (Dengan Placeholder Foto Rapi) -->
+<section class="section section-alt">
+    <div class="container">
+        <div class="section-header-center">
+            <span class="section-tag">Tim Pengembang</span>
+            <h2 class="section-title">Profil Tim EventKita.id</h2>
+            <p class="section-desc">Kolaborasi perancangan sistem informasi dalam Proyek Akhir Pemrograman Web.</p>
+        </div>
+
+        <div class="grid-3">
+            {% for anggota in tim_profil %}
+                <div class="card" style="text-align: center;">
+                    <div style="display: flex; justify-content: center; margin-bottom: 1rem;">
+                        <div class="avatar-placeholder avatar-placeholder-lg" aria-label="Placeholder Foto Anggota Tim">
+                            FOTO<br>{{ anggota.inisial }}
+                        </div>
+                    </div>
+                    <span class="badge badge-accent" style="margin-bottom: 0.5rem;">{{ anggota.peran }}</span>
+                    <h3 style="margin: 0 0 0.5rem; font-size: 1.08rem;">{{ anggota.nama }}</h3>
+                    <p style="margin: 0; color: var(--text-secondary); font-size: 0.88rem;">{{ anggota.deskripsi }}</p>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- 5. Keunggulan Platform -->
+<section class="section">
+    <div class="container">
+        <div class="card" style="padding: 2.25rem;">
+            <span class="section-tag">Standar Teknis &amp; Kualitas</span>
+            <h2 class="section-title" style="margin-bottom: 1.25rem;">Keunggulan Platform EventKita.id</h2>
+            <div class="grid-2">
+                {% for poin in keunggulan_platform %}
+                    <div style="display: flex; gap: 0.75rem; align-items: flex-start;">
+                        <span class="badge badge-success">&#10003;</span>
+                        <span style="color: var(--text-secondary); font-size: 0.94rem;">{{ poin }}</span>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+
+{% block title %}Kelola Pendaftaran — Dashboard Admin {{ SITE_NAME }}{% endblock %}
+
+{% block content %}
+<section class="page-banner">
+    <div class="container">
+        <h1>Pengelolaan Pendaftaran Peserta</h1>
+        <p>Pantau seluruh data pendaftaran peserta lintas kegiatan kampus.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        {% include 'dashboard/partials/admin_nav.html' %}
+
+        <div class="filter-bar">
+            <form method="get" style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+                <input type="text" name="q" value="{{ search_query }}" class="form-control" style="flex: 1;" placeholder="Cari kode tiket, judul event, atau username peserta...">
+                <button type="submit" class="btn btn-primary">Cari</button>
+                {% if search_query %}
+                    <a href="{% url 'dashboard:admin_registrations' %}" class="btn btn-outline">Reset</a>
+                {% endif %}
+            </form>
+        </div>
+
+        <div class="card" style="padding: 0; overflow: hidden;">
+            <div class="table-responsive">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Kode Tiket</th>
+                            <th>Peserta</th>
+                            <th>Event</th>
+                            <th>Waktu Daftar</th>
+                            <th>Status</th>
+                            <th>Tindakan</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for reg in page_obj %}
+                            <tr>
+                                <td><code>{{ reg.kode_tiket }}</code></td>
+                                <td>
+                                    <strong>{{ reg.peserta.get_full_name|default:reg.peserta.username }}</strong>
+                                    <div style="font-size: 0.78rem; color: var(--text-muted);">@{{ reg.peserta.username }}</div>
+                                </td>
+                                <td>
+                                    <a href="{% url 'events:detail' reg.event.slug %}">{{ reg.event.judul }}</a>
+                                </td>
+                                <td>{{ reg.tanggal_daftar|date:"d M Y, H:i" }}</td>
+                                <td><span class="badge badge-success">{{ reg.get_status_display }}</span></td>
+                                <td>
+                                    <div class="action-group">
+                                        <a href="{% url 'events:participants' reg.event.slug %}" class="btn btn-sm btn-outline">Presensi</a>
+                                        <form method="post" action="{% url 'dashboard:admin_registration_delete' reg.pk %}" data-confirm="Hapus pendaftaran {{ reg.kode_tiket }}?" style="margin: 0;">
+                                            {% csrf_token %}
+                                            <button type="submit" class="btn btn-sm btn-danger-outline">Hapus</button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        {% empty %}
+                            <tr>
+                                <td colspan="6" style="text-align: center; padding: 2rem; color: var(--text-muted);">Belum ada data pendaftaran peserta.</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        {% include 'partials/pagination.html' %}
+    </div>
+</section>
+{% endblock %}

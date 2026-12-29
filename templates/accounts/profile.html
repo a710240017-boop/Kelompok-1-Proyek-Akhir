@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+
+{% block title %}Profil Saya — {{ SITE_NAME }}{% endblock %}
+
+{% block content %}
+<section class="page-banner">
+    <div class="container">
+        <h1>Pengaturan Profil Pengguna</h1>
+        <p>Perbarui informasi identitas, kontak, dan foto profil akun EventKita.id Anda.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="detail-grid">
+            <div class="card">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; flex-wrap: wrap; gap: 0.75rem;">
+                    <h2 style="margin: 0; font-size: 1.28rem;">Ubah Data Profil</h2>
+                    <a href="{% url 'accounts:password_change' %}" class="btn btn-sm btn-outline">Ubah Kata Sandi</a>
+                </div>
+
+                <form method="post" enctype="multipart/form-data" novalidate>
+                    {% csrf_token %}
+
+                    <div class="grid-2" style="gap: 0.9rem;">
+                        {% for field in user_form %}
+                            <div class="form-group" {% if field.name == 'email' %}style="grid-column: 1 / -1;"{% endif %}>
+                                <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                                {{ field }}
+                                {% if field.errors %}
+                                    <ul class="form-error">{% for err in field.errors %}<li>{{ err }}</li>{% endfor %}</ul>
+                                {% endif %}
+                            </div>
+                        {% endfor %}
+                    </div>
+
+                    {% for field in profile_form %}
+                        <div class="form-group">
+                            <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                            {{ field }}
+                            {% if field.errors %}
+                                <ul class="form-error">{% for err in field.errors %}<li>{{ err }}</li>{% endfor %}</ul>
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+
+                    <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+                        <button type="submit" class="btn btn-primary">Simpan Perubahan Profil</button>
+                        <a href="{% url 'dashboard:index' %}" class="btn btn-outline">Kembali ke Dashboard</a>
+                    </div>
+                </form>
+            </div>
+
+            <div class="card" style="text-align: center;">
+                <div style="display: flex; justify-content: center; margin-bottom: 1rem;">
+                    {% if profile.foto_profil %}
+                        <img src="{{ profile.foto_profil.url }}" alt="Foto {{ user.username }}" style="width: 96px; height: 96px; border-radius: 50%; object-fit: cover; border: 2px solid var(--primary);">
+                    {% else %}
+                        <div class="avatar-placeholder avatar-placeholder-lg">
+                            PLACEHOLDER<br>PROFIL
+                        </div>
+                    {% endif %}
+                </div>
+                <span class="badge badge-primary" style="margin-bottom: 0.5rem;">
+                    Role: {{ profile.effective_role|upper }}
+                </span>
+                <h3 style="margin: 0 0 0.25rem;">{{ user.get_full_name|default:user.username }}</h3>
+                <p style="margin: 0 0 1rem; color: var(--text-muted); font-size: 0.88rem;">@{{ user.username }} &bull; {{ user.email }}</p>
+
+                <ul class="info-list" style="text-align: left;">
+                    <li>
+                        <span style="color: var(--text-muted);">Institusi</span>
+                        <strong>{{ profile.institusi|default:"-" }}</strong>
+                    </li>
+                    <li>
+                        <span style="color: var(--text-muted);">NIM / NIP</span>
+                        <strong>{{ profile.nim_nip|default:"-" }}</strong>
+                    </li>
+                    <li>
+                        <span style="color: var(--text-muted);">Telepon</span>
+                        <strong>{{ profile.no_telepon|default:"-" }}</strong>
+                    </li>
+                    <li>
+                        <span style="color: var(--text-muted);">Bergabung</span>
+                        <strong>{{ user.date_joined|date:"d M Y" }}</strong>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

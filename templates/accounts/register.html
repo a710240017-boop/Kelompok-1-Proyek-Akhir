@@ -1,0 +1,122 @@
+{% extends 'base.html' %}
+
+{% block title %}Registrasi Akun — {{ SITE_NAME }}{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="container">
+        <div class="card auth-wrapper" style="max-width: 640px;">
+            <div style="text-align: center; margin-bottom: 1.5rem;">
+                <span class="badge badge-primary" style="margin-bottom: 0.65rem;">Registrasi Pengguna Baru</span>
+                <h1 style="margin: 0 0 0.35rem; font-size: 1.55rem;">Buat Akun EventKita.id</h1>
+                <p style="margin: 0; color: var(--text-secondary); font-size: 0.9rem;">
+                    Daftar sebagai Participant untuk mengikuti kegiatan atau Organizer untuk mempublikasikan event kampus.
+                </p>
+            </div>
+
+            <form method="post" novalidate>
+                {% csrf_token %}
+
+                {% if form.non_field_errors %}
+                    <div class="alert alert-danger" style="margin-bottom: 1rem;">
+                        <div>
+                            {% for err in form.non_field_errors %}<div>{{ err }}</div>{% endfor %}
+                        </div>
+                    </div>
+                {% endif %}
+
+                <div class="grid-2" style="gap: 0.9rem;">
+                    <div class="form-group">
+                        <label class="form-label" for="{{ form.first_name.id_for_label }}">{{ form.first_name.label }} *</label>
+                        {{ form.first_name }}
+                        {% if form.first_name.errors %}
+                            <ul class="form-error">{% for err in form.first_name.errors %}<li>{{ err }}</li>{% endfor %}</ul>
+                        {% endif %}
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="{{ form.last_name.id_for_label }}">{{ form.last_name.label }}</label>
+                        {{ form.last_name }}
+                        {% if form.last_name.errors %}
+                            <ul class="form-error">{% for err in form.last_name.errors %}<li>{{ err }}</li>{% endfor %}</ul>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="grid-2" style="gap: 0.9rem;">
+                    <div class="form-group">
+                        <label class="form-label" for="{{ form.username.id_for_label }}">{{ form.username.label }} *</label>
+                        {{ form.username }}
+                        {% if form.username.errors %}
+                            <ul class="form-error">{% for err in form.username.errors %}<li>{{ err }}</li>{% endfor %}</ul>
+                        {% endif %}
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="{{ form.email.id_for_label }}">{{ form.email.label }} *</label>
+                        {{ form.email }}
+                        {% if form.email.errors %}
+                            <ul class="form-error">{% for err in form.email.errors %}<li>{{ err }}</li>{% endfor %}</ul>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="{{ form.role.id_for_label }}">{{ form.role.label }}</label>
+                    {{ form.role }}
+                    {% if form.role.help_text %}
+                        <small class="form-help">{{ form.role.help_text }}</small>
+                    {% endif %}
+                    {% if form.role.errors %}
+                        <ul class="form-error">{% for err in form.role.errors %}<li>{{ err }}</li>{% endfor %}</ul>
+                    {% endif %}
+                </div>
+
+                <div class="grid-2" style="gap: 0.9rem;">
+                    <div class="form-group">
+                        <label class="form-label" for="{{ form.institusi.id_for_label }}">{{ form.institusi.label }}</label>
+                        {{ form.institusi }}
+                        {% if form.institusi.errors %}
+                            <ul class="form-error">{% for err in form.institusi.errors %}<li>{{ err }}</li>{% endfor %}</ul>
+                        {% endif %}
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="{{ form.no_telepon.id_for_label }}">{{ form.no_telepon.label }}</label>
+                        {{ form.no_telepon }}
+                        {% if form.no_telepon.errors %}
+                            <ul class="form-error">{% for err in form.no_telepon.errors %}<li>{{ err }}</li>{% endfor %}</ul>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="grid-2" style="gap: 0.9rem;">
+                    <div class="form-group">
+                        <label class="form-label" for="{{ form.password1.id_for_label }}">{{ form.password1.label }} *</label>
+                        {{ form.password1 }}
+                        {% if form.password1.errors %}
+                            <ul class="form-error">{% for err in form.password1.errors %}<li>{{ err }}</li>{% endfor %}</ul>
+                        {% endif %}
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="{{ form.password2.id_for_label }}">{{ form.password2.label }} *</label>
+                        {{ form.password2 }}
+                        {% if form.password2.errors %}
+                            <ul class="form-error">{% for err in form.password2.errors %}<li>{{ err }}</li>{% endfor %}</ul>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-gradient btn-lg btn-block" style="margin-top: 0.5rem;">
+                    Daftar Akun
+                </button>
+            </form>
+
+            <p style="text-align: center; margin: 1.35rem 0 0; font-size: 0.9rem; color: var(--text-secondary);">
+                Sudah memiliki akun? <a href="{% url 'accounts:login' %}" style="font-weight: 700;">Masuk di Sini</a>
+            </p>
+        </div>
+    </div>
+</section>
+{% endblock %}

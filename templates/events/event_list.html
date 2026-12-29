@@ -1,0 +1,113 @@
+{% extends 'base.html' %}
+
+{% block title %}Daftar Event Kampus — {{ SITE_NAME }}{% endblock %}
+
+{% block content %}
+<section class="page-banner">
+    <div class="container">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+            <div>
+                <h1>Daftar Event Kampus</h1>
+                <p>Jelajahi seminar, workshop, dan kompetisi terverifikasi di EventKita.id.</p>
+            </div>
+            {% if user.is_authenticated and current_user_role != 'participant' %}
+                <a href="{% url 'events:create' %}" class="btn btn-white">+ Buat Event Baru</a>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <!-- Search & Filter Bar -->
+        <div class="filter-bar">
+            <form method="get" action="{% url 'events:list' %}" class="filter-form">
+                <input
+                    type="text"
+                    name="q"
+                    value="{{ search_query }}"
+                    class="form-control"
+                    placeholder="Cari judul event, topik, lokasi, atau penyelenggara..."
+                    aria-label="Kata kunci pencarian event"
+                >
+                <select name="kategori" class="form-select" aria-label="Filter kategori event">
+                    <option value="">Semua Kategori</option>
+                    {% for kat in kategori_list %}
+                        <option value="{{ kat.slug }}" {% if selected_kategori == kat.slug %}selected{% endif %}>
+                            {{ kat.nama }}
+                        </option>
+                    {% endfor %}
+                </select>
+                <div style="display: flex; gap: 0.5rem;">
+                    <button type="submit" class="btn btn-primary">Cari &amp; Filter</button>
+                    {% if search_query or selected_kategori %}
+                        <a href="{% url 'events:list' %}" class="btn btn-outline">Reset</a>
+                    {% endif %}
+                </div>
+            </form>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; flex-wrap: wrap; gap: 0.5rem;">
+            <p style="margin: 0; color: var(--text-secondary); font-size: 0.92rem;">
+                Menampilkan <strong>{{ total_found }}</strong> kegiatan
+                {% if selected_kategori %}pada kategori <strong>{{ selected_kategori|title }}</strong>{% endif %}
+                {% if search_query %}dengan kata kunci "<strong>{{ search_query }}</strong>"{% endif %}.
+            </p>
+        </div>
+
+        {% if page_obj.object_list %}
+            <div class="grid-3">
+                {% for event in page_obj %}
+                    <article class="card card-hover event-card">
+                        {% if event.poster %}
+                            <img src="{{ event.poster.url }}" alt="Poster {{ event.judul }}" class="card-media-img">
+                        {% else %}
+                            <div class="media-placeholder">
+                                <span class="media-placeholder-label">Placeholder Poster Event</span>
+                                <span class="media-placeholder-sub">{{ event.kategori.nama }}</span>
+                            </div>
+                        {% endif %}
+
+                        <div class="event-card-body">
+                            <div class="event-card-badges">
+                                <span class="badge badge-primary">{{ event.kategori.nama }}</span>
+                                <span class="badge badge-{{ event.badge_status_pendaftaran }}">
+                                    {{ event.label_status_pendaftaran }}
+                                </span>
+                                {% if event.is_demo %}
+                                    <span class="badge badge-demo">Data Contoh</span>
+                                {% endif %}
+                            </div>
+
+                            <h2 class="event-card-title">
+                                <a href="{% url 'events:detail' event.slug %}">{{ event.judul }}</a>
+                            </h2>
+                            <p class="event-card-excerpt">{{ event.deskripsi_singkat|truncatechars:120 }}</p>
+
+                            <ul class="event-meta-list">
+                                <li><strong>Tanggal:</strong> {{ event.tanggal_event|date:"d F Y" }}</li>
+                                <li><strong>Waktu:</strong> {{ event.waktu_mulai|time:"H:i" }} – {{ event.waktu_selesai|time:"H:i" }} WIB</li>
+                                <li><strong>Lokasi:</strong> {{ event.lokasi|truncatechars:48 }}</li>
+                                <li><strong>Penyelenggara:</strong> {{ event.nama_penyelenggara|truncatechars:40 }}</li>
+                                <li><strong>Kuota:</strong> {{ event.jumlah_terdaftar }}/{{ event.kapasitas }} terisi</li>
+                            </ul>
+
+                            <a href="{% url 'events:detail' event.slug %}" class="btn btn-primary btn-block">
+                                Detail &amp; Pendaftaran
+                            </a>
+                        </div>
+                    </article>
+                {% endfor %}
+            </div>
+
+            {% include 'partials/pagination.html' %}
+        {% else %}
+            <div class="empty-state">
+                <h3>Tidak Ada Event yang Ditemukan</h3>
+                <p>Coba ubah kata kunci pencarian atau pilih kategori kegiatan lainnya.</p>
+                <a href="{% url 'events:list' %}" class="btn btn-primary" style="margin-top: 0.75rem;">Tampilkan Semua Event</a>
+            </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,58 @@
+<footer class="site-footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div>
+                <div class="brand-link" style="margin-bottom: 0.85rem;">
+                    <span class="logo-placeholder logo-placeholder-dark" aria-label="Placeholder Logo Footer">LOGO</span>
+                    <span class="brand-text">
+                        <span class="brand-name" style="color:#FFFFFF;">EventKita<span>.id</span></span>
+                        <span class="brand-tagline-mini" style="color:#94A3B8;">{{ SITE_TAGLINE }}</span>
+                    </span>
+                </div>
+                <p style="font-size: 0.88rem; margin: 0; color: #94A3B8;">
+                    Platform informasi dan pengelolaan event kampus terintegrasi untuk publikasi seminar,
+                    workshop, serta kompetisi mahasiswa secara transparan dan terstruktur.
+                </p>
+            </div>
+
+            <div>
+                <h4>Navigasi Utama</h4>
+                <ul class="footer-links">
+                    <li><a href="{% url 'core:home' %}">Beranda</a></li>
+                    <li><a href="{% url 'core:about' %}">Tentang Kami</a></li>
+                    <li><a href="{% url 'events:list' %}">Daftar Event</a></li>
+                    <li><a href="{% url 'gallery:list' %}">Galeri Kegiatan</a></li>
+                    <li><a href="{% url 'contact:index' %}">Hubungi Kami</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4>Kategori Kegiatan</h4>
+                <ul class="footer-links">
+                    <li><a href="{% url 'events:list' %}?kategori=seminar">Seminar Kampus</a></li>
+                    <li><a href="{% url 'events:list' %}?kategori=workshop">Workshop Praktik</a></li>
+                    <li><a href="{% url 'events:list' %}?kategori=kompetisi">Kompetisi Mahasiswa</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4>Akses Pengguna</h4>
+                <ul class="footer-links">
+                    {% if user.is_authenticated %}
+                        <li><a href="{% url 'dashboard:index' %}">Dashboard Saya</a></li>
+                        <li><a href="{% url 'accounts:profile' %}">Pengaturan Profil</a></li>
+                        <li><a href="{% url 'core:notifikasi_list' %}">Pusat Notifikasi</a></li>
+                    {% else %}
+                        <li><a href="{% url 'accounts:login' %}">Masuk ke Akun</a></li>
+                        <li><a href="{% url 'accounts:register' %}">Registrasi Peserta / Organizer</a></li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <span>&copy; 2027 EventKita.id — Proyek Akhir Mata Kuliah Pemrograman Web.</span>
+            <span>Dibangun dengan Python, Django MVT, SQLite, HTML, CSS, &amp; JavaScript.</span>
+        </div>
+    </div>
+</footer>

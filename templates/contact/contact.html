@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+
+{% block title %}Kontak Kami — {{ SITE_NAME }}{% endblock %}
+
+{% block content %}
+<section class="page-banner">
+    <div class="container">
+        <h1>Hubungi EventKita.id</h1>
+        <p>Sampaikan pertanyaan, permohonan publikasi acara kampus, atau masukan pengembangan melalui formulir resmi kami.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="detail-grid">
+            <!-- Form Kontak -->
+            <div class="card">
+                <span class="section-tag">Formulir Pesan</span>
+                <h2 style="margin: 0 0 0.5rem; font-size: 1.35rem;">Kirim Pesan kepada Pengelola</h2>
+                <p style="margin: 0 0 1.5rem; color: var(--text-secondary); font-size: 0.92rem;">
+                    Pesan Anda akan disimpan langsung ke dalam sistem dan ditinjau oleh tim Admin EventKita.id.
+                </p>
+
+                <form method="post" novalidate>
+                    {% csrf_token %}
+
+                    {% if form.non_field_errors %}
+                        <div class="alert alert-danger" style="margin-bottom: 1rem;">
+                            {{ form.non_field_errors }}
+                        </div>
+                    {% endif %}
+
+                    {% for field in form %}
+                        <div class="form-group">
+                            <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                            {{ field }}
+                            {% if field.help_text %}
+                                <small class="form-help">{{ field.help_text }}</small>
+                            {% endif %}
+                            {% if field.errors %}
+                                <ul class="form-error">
+                                    {% for err in field.errors %}<li>{{ err }}</li>{% endfor %}
+                                </ul>
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+
+                    <button type="submit" class="btn btn-primary btn-lg">Kirim Pesan Sekarang</button>
+                </form>
+            </div>
+
+            <!-- Informasi Kontak Sekretariat -->
+            <div style="display: flex; flex-direction: column; gap: 1.25rem;">
+                <div class="card">
+                    <span class="section-tag">Sekretariat</span>
+                    <h3 style="margin: 0 0 1rem; font-size: 1.18rem;">Informasi Kontak Resmi</h3>
+                    <ul class="info-list">
+                        <li>
+                            <span style="color: var(--text-muted);">Alamat</span>
+                            <strong style="text-align: right;">{{ info_kontak.alamat }}</strong>
+                        </li>
+                        <li>
+                            <span style="color: var(--text-muted);">Email</span>
+                            <strong>{{ info_kontak.email }}</strong>
+                        </li>
+                        <li>
+                            <span style="color: var(--text-muted);">Telepon</span>
+                            <strong>{{ info_kontak.telepon }}</strong>
+                        </li>
+                        <li>
+                            <span style="color: var(--text-muted);">Jam Layanan</span>
+                            <strong>{{ info_kontak.jam_layanan }}</strong>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3 style="margin: 0 0 0.65rem; font-size: 1.08rem;">Panduan Penyelenggara Kampus</h3>
+                    <p style="margin: 0 0 1rem; color: var(--text-secondary); font-size: 0.88rem;">
+                        Ingin mempublikasikan seminar, workshop, atau kompetisi himpunan Anda? Daftarkan akun
+                        dengan peran <strong>Organizer</strong>, ajukan event melalui halaman Buat Event, dan Admin
+                        akan memverifikasi pengajuan Anda.
+                    </p>
+                    {% if not user.is_authenticated %}
+                        <a href="{% url 'accounts:register' %}" class="btn btn-sm btn-outline">Daftar Akun Organizer</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
