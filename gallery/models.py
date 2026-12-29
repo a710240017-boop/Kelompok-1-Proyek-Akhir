@@ -41,3 +41,19 @@ class Galeri(models.Model):
 
     def __str__(self):
         return self.judul
+
+    @property
+    def default_foto_static(self) -> str:
+        if not self.is_demo:
+            return ''
+        kat_slug = (
+            self.event.kategori.slug
+            if self.event_id and self.event and self.event.kategori_id
+            else ''
+        ).lower()
+        judul_low = (self.judul or '').lower()
+        if 'workshop' in kat_slug or 'web' in judul_low or 'laboratorium' in judul_low:
+            return 'images/gallery-workshop.svg'
+        if 'kompetisi' in kat_slug or 'inovasi' in judul_low:
+            return 'images/gallery-kompetisi.svg'
+        return 'images/gallery-seminar.jpg'

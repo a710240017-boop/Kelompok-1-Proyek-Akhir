@@ -5,7 +5,7 @@
    ========================================================================== */
 
 :root {
-    --primary: #2563EB;
+    --primary: #ff0404;
     --primary-dark: #1D4ED8;
     --accent: #38BDF8;
     --gradient-brand: linear-gradient(135deg, #1D4ED8 0%, #2563EB 52%, #38BDF8 100%);
@@ -94,6 +94,39 @@ img {
 /* ==========================================================================
    PLACEHOLDER KOMPONEN (LOGO & FOTO — RAPI TANPA GAMBAR BUATAN)
    ========================================================================== */
+
+.brand-logo {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    object-fit: contain;
+    flex-shrink: 0;
+    box-shadow: 0 3px 10px rgba(37, 99, 235, 0.22);
+}
+
+.hero-visual-card {
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.32);
+    border-radius: var(--radius-xl);
+    padding: 0.75rem;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 20px 44px rgba(15, 23, 42, 0.22);
+}
+
+.hero-visual-img {
+    width: 100%;
+    border-radius: var(--radius-lg);
+    object-fit: cover;
+    aspect-ratio: 16 / 9;
+}
+
+.team-avatar-img {
+    width: 104px;
+    height: 104px;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 6px 16px rgba(37, 99, 235, 0.14);
+}
 
 .logo-placeholder {
     display: inline-flex;

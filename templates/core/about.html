@@ -1,4 +1,5 @@
 {% extends 'base.html' %}
+{% load static %}
 
 {% block title %}Tentang Kami — {{ SITE_NAME }}{% endblock %}
 
@@ -30,10 +31,7 @@
                 </p>
             </div>
             <div>
-                <div class="media-placeholder media-placeholder-lg" aria-label="Placeholder Foto Tentang Kami">
-                    <span class="media-placeholder-label">Placeholder Foto Profil Platform</span>
-                    <span class="media-placeholder-sub">Area khusus foto kegiatan / identitas visual kampus</span>
-                </div>
+                <img src="{% static 'images/about-campus.svg' %}" alt="Ilustrasi Ekosistem Kampus EventKita.id" class="card-media-img" style="aspect-ratio: 16 / 10; background: #EFF6FF;">
             </div>
         </div>
     </div>
@@ -98,9 +96,7 @@
             {% for anggota in tim_profil %}
                 <div class="card" style="text-align: center;">
                     <div style="display: flex; justify-content: center; margin-bottom: 1rem;">
-                        <div class="avatar-placeholder avatar-placeholder-lg" aria-label="Placeholder Foto Anggota Tim">
-                            FOTO<br>{{ anggota.inisial }}
-                        </div>
+                        <img src="{% static anggota.avatar_static %}" alt="{{ anggota.nama }}" class="team-avatar-img">
                     </div>
                     <span class="badge badge-accent" style="margin-bottom: 0.5rem;">{{ anggota.peran }}</span>
                     <h3 style="margin: 0 0 0.5rem; font-size: 1.08rem;">{{ anggota.nama }}</h3>

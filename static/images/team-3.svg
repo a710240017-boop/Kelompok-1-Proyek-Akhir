@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" fill="none">
+  <circle cx="120" cy="120" r="116" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="4"/>
+  <clipPath id="clipT3"><circle cx="120" cy="120" r="114"/></clipPath>
+  <g clip-path="url(#clipT3)">
+    <!-- Navy Smart Shirt -->
+    <path d="M44 242C44 192 74 170 120 170C166 170 196 192 196 242H44Z" fill="#1E3A8A"/>
+    <polygon points="102,170 120,198 138,170" fill="#38BDF8"/>
+    <!-- Neck & Face -->
+    <rect x="106" y="144" width="28" height="30" rx="10" fill="#F1C29B"/>
+    <circle cx="120" cy="112" r="41" fill="#F5CBA7"/>
+    <!-- Hair -->
+    <path d="M78 104C80 72 98 58 120 58C146 58 162 74 162 104C150 88 132 82 110 84C92 86 84 94 78 104Z" fill="#0F172A"/>
+    <!-- Eyes & Brows & Smile -->
+    <path d="M98 101H110M130 101H142" stroke="#0F172A" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="104" cy="112" r="3.3" fill="#0F172A"/>
+    <circle cx="136" cy="112" r="3.3" fill="#0F172A"/>
+    <path d="M108 132C114 138 126 138 132 132" stroke="#9A3412" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <!-- QA Verified Badge -->
+  <circle cx="188" cy="188" r="26" fill="#059669" stroke="#FFFFFF" stroke-width="4"/>
+  <path d="M179 188L185 194L198 181" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

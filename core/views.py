@@ -132,18 +132,21 @@ def about_view(request):
     tim_profil = [
         {
             'inisial': 'PM',
+            'avatar_static': 'images/team-1.svg',
             'nama': 'Koordinator Produk & Arsitektur Sistem',
             'peran': 'Perancang Sistem & Backend Django',
             'deskripsi': 'Merancang struktur MVT, skema database relasional, serta keamanan autentikasi dan hak akses.',
         },
         {
             'inisial': 'UI',
+            'avatar_static': 'images/team-2.svg',
             'nama': 'Pengembang Antarmuka & Pengalaman Pengguna',
             'peran': 'Frontend HTML, CSS & Interaksi JavaScript',
             'deskripsi': 'Membangun tata letak responsif, konsistensi komponen antarmuka, dan aksesibilitas lintas perangkat.',
         },
         {
             'inisial': 'QA',
+            'avatar_static': 'images/team-3.svg',
             'nama': 'Penjaminan Mutu & Dokumentasi Teknis',
             'peran': 'Pengujian Sistem & Kesiapan Deployment',
             'deskripsi': 'Menguji alur CRUD, validasi transaksi pendaftaran, serta menyiapkan panduan hosting produksi.',

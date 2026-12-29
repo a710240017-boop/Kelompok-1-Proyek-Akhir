@@ -1,4 +1,5 @@
 {% extends 'base.html' %}
+{% load static %}
 
 {% block title %}{{ event.judul }} — {{ SITE_NAME }}{% endblock %}
 
@@ -47,10 +48,7 @@
                     {% if event.poster %}
                         <img src="{{ event.poster.url }}" alt="Poster {{ event.judul }}" class="card-media-img" style="margin-bottom: 1.5rem;">
                     {% else %}
-                        <div class="media-placeholder media-placeholder-lg" style="margin-bottom: 1.5rem;">
-                            <span class="media-placeholder-label">Placeholder Poster / Banner Event</span>
-                            <span class="media-placeholder-sub">Area poster kegiatan ({{ event.kategori.nama }})</span>
-                        </div>
+                        <img src="{% static event.default_poster_static %}" alt="Banner {{ event.judul }}" class="card-media-img" style="margin-bottom: 1.5rem;">
                     {% endif %}
 
                     <span class="section-tag">Deskripsi Kegiatan</span>

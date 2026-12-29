@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" fill="none">
+  <defs>
+    <linearGradient id="bgAbout" x1="0" y1="0" x2="800" y2="480" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EFF6FF"/>
+      <stop offset="100%" stop-color="#E0F2FE"/>
+    </linearGradient>
+    <linearGradient id="roofGrad" x1="160" y1="100" x2="640" y2="260" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1D4ED8"/>
+      <stop offset="100%" stop-color="#2563EB"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="480" rx="22" fill="url(#bgAbout)"/>
+  <circle cx="680" cy="95" r="110" fill="#38BDF8" fill-opacity="0.18"/>
+  <circle cx="115" cy="390" r="120" fill="#2563EB" fill-opacity="0.10"/>
+
+  <!-- Modern University Campus Hub Building -->
+  <rect x="190" y="176" width="420" height="214" rx="12" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="2.5"/>
+  <polygon points="400,86 164,180 636,180" fill="url(#roofGrad)"/>
+  <circle cx="400" cy="144" r="20" fill="#FFFFFF"/>
+  <path d="M400 133V145L408 150" stroke="#1D4ED8" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- Campus Pillars & Glass Windows -->
+  <g fill="#DBEAFE">
+    <rect x="224" y="210" width="58" height="72" rx="8"/>
+    <rect x="304" y="210" width="58" height="72" rx="8"/>
+    <rect x="438" y="210" width="58" height="72" rx="8"/>
+    <rect x="518" y="210" width="58" height="72" rx="8"/>
+  </g>
+  <rect x="368" y="286" width="64" height="104" rx="10" fill="#2563EB"/>
+  <rect x="140" y="388" width="520" height="18" rx="9" fill="#93C5FD"/>
+
+  <!-- Connected Event Ecosystem Badges -->
+  <g transform="translate(68, 92)">
+    <rect width="154" height="68" rx="14" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.8"/>
+    <circle cx="34" cy="34" r="16" fill="#EFF6FF"/>
+    <rect x="26" y="26" width="16" height="16" rx="4" fill="#2563EB"/>
+    <rect x="60" y="22" width="72" height="9" rx="4.5" fill="#0F172A"/>
+    <rect x="60" y="38" width="52" height="8" rx="4" fill="#38BDF8"/>
+  </g>
+
+  <g transform="translate(578, 92)">
+    <rect width="154" height="68" rx="14" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.8"/>
+    <circle cx="34" cy="34" r="16" fill="#ECFDF5"/>
+    <path d="M27 34L32 39L42 29" stroke="#059669" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="60" y="22" width="74" height="9" rx="4.5" fill="#0F172A"/>
+    <rect x="60" y="38" width="56" height="8" rx="4" fill="#059669"/>
+  </g>
+
+  <g transform="translate(566, 314)">
+    <rect width="172" height="72" rx="14" fill="#1D4ED8"/>
+    <circle cx="36" cy="36" r="17" fill="#38BDF8"/>
+    <polygon points="36,26 39,33 46,34 41,39 42,46 36,42 30,46 31,39 26,34 33,33" fill="#FFFFFF"/>
+    <rect x="64" y="24" width="84" height="9" rx="4.5" fill="#FFFFFF"/>
+    <rect x="64" y="40" width="62" height="8" rx="4" fill="#BAE6FD"/>
+  </g>
+</svg>

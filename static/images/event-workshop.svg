@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <defs>
+    <linearGradient id="bgWork" x1="0" y1="0" x2="800" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E3A8A"/>
+      <stop offset="55%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+    <linearGradient id="cardSurface" x1="140" y1="80" x2="660" y2="410" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="500" rx="20" fill="url(#bgWork)"/>
+  <circle cx="710" cy="410" r="170" fill="#FFFFFF" fill-opacity="0.08"/>
+  <circle cx="90" cy="95" r="130" fill="#38BDF8" fill-opacity="0.18"/>
+
+  <!-- Modern Code Editor & Web UI Browser Window -->
+  <rect x="135" y="88" width="530" height="328" rx="18" fill="url(#cardSurface)" stroke="#93C5FD" stroke-opacity="0.45" stroke-width="2"/>
+  <!-- Window Top Bar -->
+  <rect x="135" y="88" width="530" height="42" rx="18" fill="#1E293B"/>
+  <circle cx="164" cy="109" r="6.5" fill="#F87171"/>
+  <circle cx="186" cy="109" r="6.5" fill="#FBBF24"/>
+  <circle cx="208" cy="109" r="6.5" fill="#34D399"/>
+  <rect x="245" y="99" width="230" height="20" rx="10" fill="#0F172A"/>
+
+  <!-- Left Pane: Clean Code Blocks -->
+  <rect x="160" y="150" width="235" height="242" rx="12" fill="#0F172A"/>
+  <rect x="178" y="172" width="76" height="10" rx="5" fill="#38BDF8"/>
+  <rect x="262" y="172" width="95" height="10" rx="5" fill="#93C5FD"/>
+  <rect x="194" y="196" width="140" height="9" rx="4.5" fill="#34D399"/>
+  <rect x="194" y="218" width="175" height="9" rx="4.5" fill="#60A5FA"/>
+  <rect x="210" y="240" width="125" height="9" rx="4.5" fill="#FBBF24"/>
+  <rect x="210" y="262" width="150" height="9" rx="4.5" fill="#E2E8F0" fill-opacity="0.7"/>
+  <rect x="194" y="284" width="110" height="9" rx="4.5" fill="#38BDF8"/>
+  <rect x="178" y="308" width="88" height="10" rx="5" fill="#A78BFA"/>
+  <rect x="194" y="332" width="160" height="9" rx="4.5" fill="#34D399"/>
+  <rect x="178" y="356" width="68" height="9" rx="4.5" fill="#60A5FA"/>
+
+  <!-- Right Pane: Live Responsive Web UI Preview -->
+  <rect x="412" y="150" width="228" height="242" rx="12" fill="#F8FAFC"/>
+  <rect x="428" y="166" width="196" height="58" rx="10" fill="#2563EB"/>
+  <rect x="442" y="182" width="108" height="10" rx="5" fill="#FFFFFF"/>
+  <rect x="442" y="200" width="72" height="8" rx="4" fill="#BAE6FD"/>
+  <rect x="428" y="238" width="92" height="66" rx="9" fill="#DBEAFE"/>
+  <rect x="532" y="238" width="92" height="66" rx="9" fill="#E0F2FE"/>
+  <rect x="428" y="316" width="196" height="58" rx="9" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.5"/>
+  <rect x="444" y="338" width="84" height="16" rx="8" fill="#2563EB"/>
+
+  <!-- Floating Code Bracket Badge -->
+  <g transform="translate(606, 56)">
+    <rect width="98" height="68" rx="16" fill="#FFFFFF" fill-opacity="0.95"/>
+    <path d="M36 22L22 34L36 46" stroke="#2563EB" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M62 22L76 34L62 46" stroke="#0284C7" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="53" y1="19" x2="45" y2="49" stroke="#38BDF8" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <!-- Category Pill Top-Left -->
+  <rect x="36" y="28" width="184" height="36" rx="18" fill="#FFFFFF" fill-opacity="0.18" stroke="#BAE6FD" stroke-opacity="0.55"/>
+  <circle cx="58" cy="46" r="6" fill="#34D399"/>
+  <text x="74" y="51" fill="#FFFFFF" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="13" font-weight="700" letter-spacing="1">WORKSHOP PRAKTIK</text>
+</svg>

@@ -1,4 +1,5 @@
 {% extends 'base.html' %}
+{% load static %}
 
 {% block title %}{{ SITE_NAME }} — {{ SITE_TAGLINE }}{% endblock %}
 
@@ -27,12 +28,8 @@
             </div>
         </div>
 
-        <div class="hero-visual-placeholder" aria-label="Placeholder Visual Utama Beranda">
-            <span class="placeholder-tag">Placeholder Banner Utama</span>
-            <h3 style="margin: 0 0 0.5rem; font-size: 1.15rem;">Area Ilustrasi / Foto Kegiatan Kampus</h3>
-            <p style="margin: 0; font-size: 0.88rem; color: rgba(255,255,255,0.86);">
-                Disiapkan untuk aset visual resmi pada folder <code>static/images/</code> sesuai standar desain EventKita.id.
-            </p>
+        <div class="hero-visual-card">
+            <img src="{% static 'images/hero-banner.jpg' %}" alt="Ilustrasi Kegiatan Kampus EventKita.id" class="hero-visual-img">
         </div>
     </div>
 </section>
@@ -117,10 +114,7 @@
                         {% if event.poster %}
                             <img src="{{ event.poster.url }}" alt="Poster {{ event.judul }}" class="card-media-img">
                         {% else %}
-                            <div class="media-placeholder">
-                                <span class="media-placeholder-label">Placeholder Poster</span>
-                                <span class="media-placeholder-sub">{{ event.kategori.nama }}</span>
-                            </div>
+                            <img src="{% static event.default_poster_static %}" alt="Banner {{ event.judul }}" class="card-media-img">
                         {% endif %}
 
                         <div class="event-card-body">
@@ -221,6 +215,8 @@
                 <article class="card card-hover event-card">
                     {% if item.foto %}
                         <img src="{{ item.foto.url }}" alt="{{ item.judul }}" class="card-media-img">
+                    {% elif item.default_foto_static %}
+                        <img src="{% static item.default_foto_static %}" alt="{{ item.judul }}" class="card-media-img">
                     {% else %}
                         <div class="media-placeholder">
                             <span class="media-placeholder-label">Placeholder Foto Galeri</span>

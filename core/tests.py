@@ -44,7 +44,8 @@ class CoreAndAdminRegistryTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, 'EventKita')
         self.assertContains(response, 'Temukan Event, Perluas Pengalaman.')
-        self.assertContains(response, 'Placeholder')
+        self.assertContains(response, 'images/logo.png')
+        self.assertContains(response, 'images/hero-banner.jpg')
         self.assertLessEqual(len(response.context['featured_events']), 3)
 
     def test_about_page_renders_complete_sections(self):

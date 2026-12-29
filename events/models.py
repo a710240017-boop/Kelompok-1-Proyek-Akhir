@@ -128,6 +128,15 @@ class Event(models.Model):
         return reverse('events:detail', kwargs={'slug': self.slug})
 
     @property
+    def default_poster_static(self) -> str:
+        kat_slug = (self.kategori.slug if self.kategori_id else '').lower()
+        if 'workshop' in kat_slug:
+            return 'images/event-workshop.svg'
+        if 'kompetisi' in kat_slug:
+            return 'images/event-kompetisi.svg'
+        return 'images/event-seminar.svg'
+
+    @property
     def jumlah_terdaftar(self) -> int:
         return self.pendaftaran_list.filter(
             status__in=[Pendaftaran.STATUS_TERDAFTAR, Pendaftaran.STATUS_HADIR]

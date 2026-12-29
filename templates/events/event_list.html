@@ -1,4 +1,5 @@
 {% extends 'base.html' %}
+{% load static %}
 
 {% block title %}Daftar Event Kampus — {{ SITE_NAME }}{% endblock %}
 
@@ -62,10 +63,7 @@
                         {% if event.poster %}
                             <img src="{{ event.poster.url }}" alt="Poster {{ event.judul }}" class="card-media-img">
                         {% else %}
-                            <div class="media-placeholder">
-                                <span class="media-placeholder-label">Placeholder Poster Event</span>
-                                <span class="media-placeholder-sub">{{ event.kategori.nama }}</span>
-                            </div>
+                            <img src="{% static event.default_poster_static %}" alt="Banner {{ event.judul }}" class="card-media-img">
                         {% endif %}
 
                         <div class="event-card-body">

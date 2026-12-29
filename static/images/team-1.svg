@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" fill="none">
+  <circle cx="120" cy="120" r="116" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="4"/>
+  <clipPath id="clipT1"><circle cx="120" cy="120" r="114"/></clipPath>
+  <g clip-path="url(#clipT1)">
+    <!-- Shoulders / Royal Blue Jacket -->
+    <path d="M44 242C44 192 74 170 120 170C166 170 196 192 196 242H44Z" fill="#2563EB"/>
+    <path d="M98 170L120 206L142 170H98Z" fill="#FFFFFF"/>
+    <!-- Neck & Face -->
+    <rect x="106" y="144" width="28" height="30" rx="10" fill="#F3C69F"/>
+    <circle cx="120" cy="112" r="42" fill="#F6CFAF"/>
+    <!-- Hair -->
+    <path d="M76 108C76 76 96 60 122 60C148 60 164 76 164 106C154 90 138 84 116 86C96 88 84 96 76 108Z" fill="#1E293B"/>
+    <!-- Glasses -->
+    <rect x="92" y="103" width="22" height="16" rx="5" stroke="#0F172A" stroke-width="3" fill="#FFFFFF" fill-opacity="0.25"/>
+    <rect x="126" y="103" width="22" height="16" rx="5" stroke="#0F172A" stroke-width="3" fill="#FFFFFF" fill-opacity="0.25"/>
+    <line x1="114" y1="111" x2="126" y2="111" stroke="#0F172A" stroke-width="3"/>
+    <!-- Eyes & Smile -->
+    <circle cx="103" cy="111" r="3.2" fill="#0F172A"/>
+    <circle cx="137" cy="111" r="3.2" fill="#0F172A"/>
+    <path d="M108 132C113 137 127 137 132 132" stroke="#9A3412" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <!-- Role Badge -->
+  <circle cx="188" cy="188" r="26" fill="#1D4ED8" stroke="#FFFFFF" stroke-width="4"/>
+  <path d="M181 182L175 188L181 194M195 182L201 188L195 194" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

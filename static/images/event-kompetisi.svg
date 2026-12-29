@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <defs>
+    <linearGradient id="bgKomp" x1="0" y1="0" x2="800" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1D4ED8"/>
+      <stop offset="50%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#06B6D4"/>
+    </linearGradient>
+    <linearGradient id="goldCup" x1="330" y1="115" x2="470" y2="295" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FDE68A"/>
+      <stop offset="50%" stop-color="#FBBF24"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="500" rx="20" fill="url(#bgKomp)"/>
+  <circle cx="400" cy="225" r="185" fill="#FFFFFF" fill-opacity="0.10"/>
+  <circle cx="400" cy="225" r="130" fill="#38BDF8" fill-opacity="0.18"/>
+
+  <!-- Podium Steps -->
+  <rect x="210" y="346" width="124" height="94" rx="12" fill="#FFFFFF" fill-opacity="0.20" stroke="#BAE6FD" stroke-opacity="0.5"/>
+  <rect x="334" y="308" width="132" height="132" rx="12" fill="#FFFFFF" fill-opacity="0.30" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="2"/>
+  <rect x="466" y="366" width="124" height="74" rx="12" fill="#FFFFFF" fill-opacity="0.16" stroke="#BAE6FD" stroke-opacity="0.45"/>
+
+  <text x="272" y="402" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="28" font-weight="800">2</text>
+  <text x="400" y="384" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="36" font-weight="800">1</text>
+  <text x="528" y="412" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="26" font-weight="800">3</text>
+
+  <!-- Champion Innovation Trophy -->
+  <path d="M342 132H458V184C458 218 432 244 400 244C368 244 342 218 342 184V132Z" fill="url(#goldCup)"/>
+  <path d="M342 148H316C305 148 298 157 298 168C298 188 315 204 338 206" stroke="#FDE68A" stroke-width="10" stroke-linecap="round"/>
+  <path d="M458 148H484C495 148 502 157 502 168C502 188 485 204 462 206" stroke="#FDE68A" stroke-width="10" stroke-linecap="round"/>
+  <rect x="387" y="242" width="26" height="36" rx="4" fill="#F59E0B"/>
+  <rect x="356" y="276" width="88" height="22" rx="8" fill="#1E293B" stroke="#FDE68A" stroke-width="2"/>
+  <!-- Star on Trophy -->
+  <polygon points="400,154 407,170 424,172 411,184 415,201 400,192 385,201 389,184 376,172 393,170" fill="#FFFFFF"/>
+
+  <!-- Floating Innovation Idea Cards -->
+  <g transform="translate(116, 150)">
+    <rect width="128" height="86" rx="14" fill="#FFFFFF" fill-opacity="0.94"/>
+    <circle cx="36" cy="43" r="18" fill="#DBEAFE"/>
+    <circle cx="36" cy="40" r="8" fill="#2563EB"/>
+    <rect x="64" y="28" width="46" height="9" rx="4.5" fill="#1D4ED8"/>
+    <rect x="64" y="44" width="34" height="8" rx="4" fill="#64748B"/>
+    <rect x="64" y="58" width="42" height="8" rx="4" fill="#38BDF8"/>
+  </g>
+
+  <g transform="translate(556, 150)">
+    <rect width="128" height="86" rx="14" fill="#FFFFFF" fill-opacity="0.94"/>
+    <rect x="18" y="50" width="14" height="20" rx="3" fill="#60A5FA"/>
+    <rect x="38" y="38" width="14" height="32" rx="3" fill="#2563EB"/>
+    <rect x="58" y="24" width="14" height="46" rx="3" fill="#0284C7"/>
+    <circle cx="98" cy="43" r="16" fill="#ECFDF5"/>
+    <path d="M91 43L96 48L106 38" stroke="#059669" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Sparkles -->
+  <path d="M275 102L280 116L294 121L280 126L275 140L270 126L256 121L270 116Z" fill="#FDE68A"/>
+  <path d="M532 96L536 107L547 111L536 115L532 126L528 115L517 111L528 107Z" fill="#BAE6FD"/>
+
+  <!-- Category Pill Top-Left -->
+  <rect x="36" y="28" width="192" height="36" rx="18" fill="#FFFFFF" fill-opacity="0.18" stroke="#BAE6FD" stroke-opacity="0.55"/>
+  <circle cx="58" cy="46" r="6" fill="#FBBF24"/>
+  <text x="74" y="51" fill="#FFFFFF" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="13" font-weight="700" letter-spacing="1">KOMPETISI INOVASI</text>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" fill="none">
+  <circle cx="120" cy="120" r="116" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="4"/>
+  <clipPath id="clipT2"><circle cx="120" cy="120" r="114"/></clipPath>
+  <g clip-path="url(#clipT2)">
+    <!-- Blazer -->
+    <path d="M46 242C46 194 76 172 120 172C164 172 194 194 194 242H46Z" fill="#0284C7"/>
+    <path d="M96 172L120 212L144 172H96Z" fill="#F8FAFC"/>
+    <!-- Hijab Scarf Outer -->
+    <path d="M68 114C68 74 90 56 120 56C150 56 172 74 172 114C172 152 154 184 120 184C86 184 68 152 68 114Z" fill="#38BDF8"/>
+    <!-- Face -->
+    <circle cx="120" cy="116" r="36" fill="#F6CFAF"/>
+    <!-- Hijab Forehead Inner Frame -->
+    <path d="M84 106C92 84 148 84 156 106C144 96 96 96 84 106Z" fill="#0284C7"/>
+    <!-- Eyes & Smile -->
+    <circle cx="107" cy="115" r="3.3" fill="#0F172A"/>
+    <circle cx="133" cy="115" r="3.3" fill="#0F172A"/>
+    <path d="M109 133C114 138 126 138 131 133" stroke="#9A3412" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <!-- UI Design Badge -->
+  <circle cx="188" cy="188" r="26" fill="#0284C7" stroke="#FFFFFF" stroke-width="4"/>
+  <rect x="177" y="178" width="22" height="20" rx="4" stroke="#FFFFFF" stroke-width="2.6"/>
+  <circle cx="184" cy="185" r="2.2" fill="#BAE6FD"/>
+</svg>
