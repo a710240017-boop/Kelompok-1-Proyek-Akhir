@@ -22,12 +22,9 @@ staticfiles/
 # Uploaded media files (keep folder structure via .gitkeep)
 media/*
 !media/.gitkeep
-media/events/*
-!media/events/.gitkeep
-media/gallery/*
-!media/gallery/.gitkeep
-media/profiles/*
-!media/profiles/.gitkeep
+!media/*/
+media/*/*
+!media/*/.gitkeep
 
 # IDE / OS files
 .vscode/
